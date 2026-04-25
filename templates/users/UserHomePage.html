@@ -1,0 +1,75 @@
+{% extends 'users/userbase.html' %}
+
+{% block contents %}
+{% load static %}
+
+<div class="content">
+    <div class="content" id="alerts">
+        <h2>Understanding Campus Placement Prediction</h2>
+        <p>Campus placement prediction refers to forecasting whether a student is likely to be placed based on academic and personal profile data. This is crucial for educational institutions to assess student readiness, improve placement training programs, and identify areas for student support. By understanding the key factors that influence placement outcomes, stakeholders can make data-driven decisions to enhance student employability.</p>
+    </div>
+    
+    <div class="content" id="logs">
+        <h2>Data Collection and Analysis</h2>
+        <p>The prediction process begins with collecting comprehensive student data, such as 10th and 12th marks, board type, stream, degree scores, and other relevant factors. This data is analyzed using machine learning techniques to uncover patterns that influence placement status. Proper feature selection and data preprocessing significantly contribute to the model's accuracy and reliability.</p>
+    </div>
+    
+    <div class="content" id="settings">
+        <h2>Model Development</h2>
+        <p>We utilize multiple machine learning models—including Logistic Regression, Decision Trees, and Random Forests—to build a robust placement prediction system. The models are trained and validated using standard evaluation metrics such as accuracy, precision, recall, and F1-score. Random Forest often performs well due to its ensemble approach, providing both high accuracy and interpretability of key features.</p>
+    </div>
+    
+    <div class="content" id="help">
+        <h2>Implementation and Impact</h2>
+        <p>The trained model is deployed in a user-friendly web application where placement officers can input student details and instantly view placement predictions. This allows institutions to proactively support students who may need additional guidance or training. The system helps in optimizing training efforts, improving placement rates, and ensuring better career readiness among students.</p>
+    </div>
+    
+</div>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .card {
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h2 {
+        margin-top: 0;
+        color: #007bff;
+        font-size: 1.5em;
+    }
+
+    .card p {
+        line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+        .content {
+            padding: 10px;
+        }
+    }
+</style>
+
+{% endblock %}

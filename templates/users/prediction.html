@@ -1,0 +1,102 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+{% block contents %}
+<style>
+    body {
+        
+        font-family: 'Open Sans', sans-serif;
+        background-image: url("{% static 'background.jpg' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+       
+        min-height: 100vh;
+    }
+
+    .form-container {
+        max-width: 400px; /* Limit the width of the form */
+        margin: 50px auto; /* Center the form on the page */
+        padding: 20px; /* Add padding inside the form */
+        background-color: white; /* White background for the form */
+        border-radius: 8px; /* Rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    h2 {
+        text-align: center; /* Center the heading */
+        color: #333; /* Darker color for the heading */
+    }
+
+    label {
+        display: block; /* Ensure labels take full width */
+        margin: 10px 0 5px; /* Spacing around labels */
+        color: #555; /* Medium gray for labels */
+    }
+
+    input[type="text"] {
+        width: 100%; /* Make inputs take full width */
+        padding: 10px; /* Padding inside inputs */
+        margin-bottom: 15px; /* Space below inputs */
+        border: 1px solid #ccc; /* Light gray border */
+        border-radius: 4px; /* Rounded corners */
+        box-sizing: border-box; /* Include padding and border in element's total width */
+    }
+
+    button {
+        background-color: #007BFF; /* Blue background for button */
+        color: white; /* White text for button */
+        border: none; /* Remove border */
+        border-radius: 4px; /* Rounded corners for button */
+        padding: 10px; /* Padding inside button */
+        cursor: pointer; /* Change cursor on hover */
+        width: 100%; /* Full width button */
+        font-size: 16px; /* Larger font for better readability */
+        transition: background-color 0.3s; /* Smooth transition for hover effect */
+    }
+
+    button:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+    }
+
+    /* Error message styling */
+    .error-message {
+        color: red; /* Red color for error messages */
+        margin-top: 10px; /* Space above error messages */
+    }
+</style>
+
+<div class="form-container">
+
+    
+    <h2>Placement Prediction</h2>
+<div style="background-color:#eef9ff; padding:15px 20px; border-left:6px solid #2c7da0; border-radius:8px; margin-bottom:20px;">
+    <h4 style="margin-top: 0; color:#064663;">HSC Meaning:</h4>
+    <ul style="margin-left: 20px; padding-left: 10px;">
+        <li><strong>SSC P:</strong> 10Th percentage</li>
+        <li><strong>SSC B:</strong> 10Th board(state(others)/central)</li>
+        <li><strong>HSC P:</strong> Inter (11+12) percentage</li>
+        <li><strong>HSC B:</strong> Inter board(state(others)/central)</li>
+        <li><strong>DEGREE P:</strong> Degree percentage</li>
+        <li><strong>DEGREE T:</strong> Degree technology(course you have done)</li>
+        <li><strong>WOEKEX:</strong> Any work experience/li>
+        <li><strong>E TEST P:</strong> Entrance test marks(Mba)</li>
+        <li><strong>SPECIALIZATION:</strong> Mba course</li>
+        <li><strong>MBA P:</strong> Mba percentage</li>
+    </ul>
+</div>    
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <h2>🎯 Prediction: {{ prediction }}</h2>
+    {% endif %}
+
+        
+    
+</div>
+
+
+{% endblock %}
